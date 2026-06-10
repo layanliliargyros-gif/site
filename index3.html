@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Fotos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #833000;
+            color: #000000;
+            font-size: 16px;
+        }
+
+        header {
+            background-color: #000000;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo img {
+            width: 130px;
+        }
+
+        header .menu-btn {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        header .menu-btn div {
+            width: 25px;
+            height: 3px;
+            background-color: #ffffff;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        nav {
+            display: flex;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-right: 20px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: #802929;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+            display: block;
+            transition: color 0.3s, transform 0.3s;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            color: #c59742;
+            transform: scale(1.1);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #c59742;
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after,
+        nav ul li.active a::after {
+            width: 100%;
+        }
+
+        .gallery-title {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 3em;
+            color: #c50000;
+            text-transform: uppercase;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(197, 17, 17, 0.3);
+        }
+
+        /* Estilos para tablets e dispositivos móveis */
+        @media (max-width: 768px) {
+            header .logo img {
+                width: 80px;
+            }
+
+            header .menu-btn {
+                display: flex;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                background-color: #fffefd;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+            }
+
+            nav ul li {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+            nav ul li a {
+                font-size: 16px;
+                padding: 8px 10px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="robooor.jpeg" alt="Logo da Marca">
+        </div>
+        <div class="menu-btn">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li class="active"><a href="index3.html">Galeria de Fotos</a></li>
+                <li><a href="index4.html">Diário de Bordo</a></li>
+                <li><a href="index5.html">Créditos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="gallery-title">Galeria de Fotos</div>
+
+    <div class="gallery">
+        <img src="img/projeto.jpg" alt="Imagem 1">
+        <img src="img/am.jpg" alt="Imagem 2">
+        <img src="img/maq2.jpg" alt="Imagem 3">
+        <img src="img/p3.jpg" alt="Imagem 4">
+        <img src="img/ee.jpg" alt="Imagem 5">
+        <img src="img/xx.jpg" alt="Imagem 6">
+        <img src="img/cc.jpg" alt="Imagem 7">
+        <img src="img/aaa.jpg" alt="Imagem 8">
+        <img src="img/z.jpg" alt="Imagem 9">
+        <img src="img/maq2.jpg" alt="Imagem 10">
+        <img src="img/zz.jpg" alt="Imagem 11">
+        <img src="img/ccc.jpg" alt="Imagem 12">
+        <img src="img/hh.jpg" alt="Imagem 13">
+    </div>
+
+    <script>
+        document.querySelector('.menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

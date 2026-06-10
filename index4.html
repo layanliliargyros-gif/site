@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de Bordo</title>
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #833000;
+            color: #c25f5f;
+        }
+
+        header {
+        background-color: #000000;
+        padding: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+    }
+    header.hover {
+        color: #c59742;
+        transform: scale(1.1);
+    }
+    
+    header .logo img {
+        width: 130px;
+    }
+    
+    nav ul {
+        list-style: none;
+        display: flex;
+        margin: 0;
+        padding: 0;
+    }
+    
+    nav ul li {
+        margin-right: 150px;
+        position: relative;
+    }
+    
+    nav ul li a {
+        color: #421e05;
+        text-decoration: none;
+        font-size: 18px;
+        padding: 10px 15px;
+        display: block;
+        transition: color 0.3s, transform 0.3s;
+        border-radius: 4px;
+    }
+    
+    
+    nav ul li a:hover {
+        color: #c59742;
+        transform: scale(1.1);
+    }
+    
+   
+    nav ul li a::after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        background-color: #c59742;
+        left: 0;
+        bottom: 0;
+        transition: width 0.3s;
+    }
+    
+    nav ul li a:hover::after,
+    nav ul li.active a::after {
+        width: 100%;
+    }
+    
+    
+    nav ul li.active a {
+        color: #c59742;
+        font-weight: bold;
+    }
+        .menu-btn {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-btn div {
+            width: 25px;
+            height: 3px;
+            background-color: #790000;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        nav {
+            display: flex;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin-right: 20px;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: #802929;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 10px 15px;
+            display: block;
+            transition: color 0.3s, transform 0.3s;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            color: #c59742;
+            transform: scale(1.1);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background-color: #c59742;
+            left: 0;
+            bottom: 0;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover::after,
+        nav ul li.active a::after {
+            width: 100%;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #440000;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgb(0, 0, 0);
+            
+        }
+
+        .diario-title {
+            text-align: center;
+            font-size: 3em;
+            color: #c59742;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .entry-list {
+            margin-bottom: 40px;
+        }
+
+        .entry {
+            background-color: #994514;
+            padding: 20px;
+            border-left: 5px solid #550000;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .entry:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 0px 50px rgb(136, 255, 0);
+        }
+
+        .entry h3 {
+            font-size: 1.7em;
+            margin-bottom: 10px;
+            color: #000000;
+        }
+
+        .entry p {
+            font-size: 1.1em;
+            color: #000000;
+            position: left;
+        }
+
+        .new-entry-form {
+            background-color: #bea99a;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .new-entry-form h3 {
+            font-size: 1.8em;
+            color: #000000;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .new-entry-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1em;
+            color: #421e05;
+        }
+
+        .new-entry-form input[type="text"],
+        .new-entry-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            color: #913f3f;
+            background-color: #fff;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .new-entry-form input[type="text"]:focus,
+        .new-entry-form textarea:focus {
+            border-color: #9e663e;
+            box-shadow: 0 0 8px rgba(5, 70, 27, 0.3);
+        }
+
+        .new-entry-form input[type="submit"] {
+            background-color: #421e05;
+            color: #fff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .new-entry-form input[type="submit"]:hover {
+            background-color: #421e05;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            header h1 {
+                font-size: 1.6em;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+
+            nav ul li {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+
+            .menu-btn {
+                display: flex;
+                margin-top: 10px;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                background-color: #421e05;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                border-radius: 0 0 10px 10px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            nav.active {
+                display: flex;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <img src="robooor.jpeg" alt="Logo da Marca">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="index3.html">Galeria de Fotos</a></li>
+                <li class="active"><a href="index4.html">Diário de Bordo</a></li>
+                <li><a href="index5.html">Créditos</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="container">
+        <div class="diario-title">Diário de Bordo</div>
+
+       
+        <div class="entry-list">
+            <div class="entry">
+                <h3>Data: 3 de julho, 2024</h3>
+                <p>No dia 3 de julho, nosso professor André, um dos supervisores do projeto, criou um grupo com todos os alunos envolvidos. Após muitas conversas, os grupos foram divididos com os alunos responsáveis por cada área. No total, foram formados 5 grupos: Grupo de Desenvolvimento, Grupo de Montagem, Grupo de Materiais, Grupo de Pesquisa e Grupo de Apresentação do Projeto. Na divisão dos grupos, os próprios alunos escolheram em qual grupo desejavam participar, e assim começou nossa jornada com o projeto.
+                    <BR> 
+                        Com o passar dos dias, os alunos realizaram pesquisas para entender como funcionaria o projeto e qual seria o nosso assunto. Após conversas e debates, decidimos desenvolver um secador de café com energia solar e filtro ecológico, com o objetivo de promover saúde e sustentabilidade ambiental. Essa escolha refletiu nosso desejo de contribuir para um mundo mais sustentável e consciente.
+                </p> 
+            </div>
+            <div class="entry">
+                <h3>Data: 27 de Agosto, 2024</h3>
+                <p>Depois de muitos dias de pesquisa e discussões, começamos a desenvolver todo o projeto. Os alunos responsáveis pela montagem iniciaram a construção das cercas que cobrem as bordas da maquete e do tulha para armazenar o café, além de construir a casa e adicionar alguns detalhes. Ao longo dos dias, decidiram modificar brevemente o projeto, reduzindo a quantidade de materiais e utilizando mais materiais recicláveis. Esse processo ocorreu entre os dias 27 de agosto e 6 de setembro, e, do dia 7 até o dia 12 de setembro, a equipe de montagem finalizou a maquete.</p>
+            </div>
+            <div class="entry">
+                <h3>Data: 27 de agosto, 2024</h3>
+                <p>O grupo responsável pelo desenvolvimento do site realizou várias pesquisas e assistiu a muitos vídeos para melhorar as técnicas do nosso site. Após várias tentativas, organizamos as ideias e criamos o site. Foram muitos erros, acertos e discussões para finalizar tudo perfeitamente. Entre os dias 27 de agosto e 12 de setembro, o site passou por várias atualizações para melhorar continuamente. Os alunos Danilo e Otaviano, sempre em busca de mais informações, com a ajuda dos outros dois alunos responsáveis por essa área, conseguiram entregar o site pronto.</p>
+            </div>
+            <div class="entry">
+                <h3>Data: 29 de agosto, 2024</h3>
+                <p>O grupo de pesquisa foi o terceiro que mais trabalhou em prol do nosso projeto, realizando pesquisas importantes e relevantes. Eles foram uma peça fundamental para o sucesso do projeto. As pesquisas foram iniciadas no dia 5 de agosto e finalizadas temporariamente no dia 10 de setembro. O empenho deles em encontrar informações sobre energia solar e métodos sustentáveis foi admirável. Além disso, eles trouxeram dados que ajudaram a moldar nosso projeto em uma direção mais eficaz.
+                </p>
+            </div>
+            <div class="entry">
+                <h3>Data:  30 de agosto, 2024</h3>
+                <p>Não posso deixar de mencionar o grupo de mídia, que desempenhou um papel chave ao registrar todos os processos. Pode parecer simples, mas não foi fácil. Eles foram responsáveis por documentar cada etapa do projeto através de fotos e vídeos que capturaram não apenas as atividades práticas mas também as emoções vividas durante esse período intenso. A dedicação deles ajudou a criar uma narrativa visual que será valiosa na apresentação final.
+
+                    O grupo responsável pelos materiais trabalhou incansavelmente para conseguir todos os itens listados que seriam necessários para o início do projeto. Foram feitas várias listas de materiais recicláveis, e tentamos sempre usar materiais reutilizáveis que não afetassem o meio ambiente. Esse processo durou do dia 27 de agosto ao dia 12 de setembro. Eles estavam sempre em contato com fornecedores locais e buscando soluções criativas para manter os custos baixos sem comprometer a qualidade dos materiais.
+                </p>
+            </div>
+            <div class="entry">
+                <h3>Data:  2 de setembro, 2024</h3>
+                <p>Para finalizar, não posso deixar de mencionar o grupo de apresentação, composto pelos alunos Arthur, Emanuel, Luidy e Nickole, que serão nossos porta-vozes para apresentar todo o processo e tudo o que aprendemos durante o projeto. Eles têm se preparado intensamente para garantir que nossa apresentação seja clara e envolvente. Com ensaios frequentes e feedbacks construtivos entre colegas, eles estão prontos para compartilhar nossa experiência com todos.
+
+                    Além disso, todos os grupos estão animados com a possibilidade de ver todo esse trabalho culminar em uma apresentação final impactante. Cada aluno se sente parte importante dessa jornada coletiva; as lições aprendidas vão muito além das técnicas adquiridas—nós crescemos como pessoas comprometidas com um futuro melhor.
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.querySelector('.menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
